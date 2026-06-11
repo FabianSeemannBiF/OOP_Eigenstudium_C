@@ -63,3 +63,26 @@ StringClass& StringClass::operator=(const StringClass& other) {
 
     return *this;
 }
+
+StringClass::StringClass(StringClass&& other) {
+    this->length = other.length;
+    this->c = other.c;
+
+    other.c = nullptr;
+    other.length = 0;
+}
+
+StringClass& StringClass::operator=(StringClass&& other) {
+    if (this == &other) {
+        return *this;
+    }
+
+    delete[] this->c;
+    this->length = other.length;
+    this->c = other.c;
+
+    other.c = nullptr;
+    other.length = 0;
+
+    return *this;
+}
