@@ -9,12 +9,19 @@
 
 class StringClass {
 public:
+    //Constructor & Deconstructor
     StringClass(const char* str = nullptr);
     ~StringClass();
 
+    //Getters
     const char* getString() const;
     int getLength() const;
 
+    //Copy & Copy Assigment Constructor
+    StringClass(const StringClass& other);
+    StringClass& operator=(const StringClass& other);
+
+    //Move & Move Assignment Constructor
 private:
     size_t length;
     char* c;

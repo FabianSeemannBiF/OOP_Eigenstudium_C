@@ -6,6 +6,12 @@
 
 #include <cstring>
 
+/**
+ * ==================================================
+ * Step 1: Constructor & Deconstructor
+ * Step 1: Getters
+ * ==================================================
+ */
 StringClass::StringClass(const char* str) {
     if (str == nullptr) {
         this->length = 0;
@@ -30,4 +36,30 @@ const char* StringClass::getString() const {
 
 int StringClass::getLength() const {
     return this->length;
+}
+
+/**
+ * ==================================================
+ * Step 2: Copy Constructor & Copy Assignment Constructor
+ * Step 2: Move Constructor & Move Assignment Constructor
+ * ==================================================
+ */
+
+StringClass::StringClass(const StringClass& other) {
+    this->length = other.length;
+    this->c = new char[this->length + 1];
+    strcpy(this->c, other.c);
+}
+
+StringClass& StringClass::operator=(const StringClass& other) {
+    if (this == &other) {
+        return *this;
+    }
+
+    delete[] this->c;
+    this->length = other.length;
+    this->c = new char[this->length + 1];
+    strcpy(this->c, other.c);
+
+    return *this;
 }
