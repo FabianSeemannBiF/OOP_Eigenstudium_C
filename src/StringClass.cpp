@@ -86,3 +86,55 @@ StringClass& StringClass::operator=(StringClass&& other) {
 
     return *this;
 }
+
+/**
+ * ==================================================
+ * Step 3: Concatenate & operator+=
+ * Step 3: Conversion & operator+
+ * ==================================================
+ */
+
+void StringClass::concatenate(const char* str) {
+    if (str == nullptr) {
+        return;
+    }
+
+    const size_t new_length = this->length + strlen(str);
+    char* new_c = new char[new_length + 1];
+    strcpy(new_c, this->c);
+    strcat(new_c, str);
+
+    delete[] this->c;
+    this->c = new_c;
+    this->length = new_length;
+}
+
+void StringClass::concatenate(const StringClass& other) {
+    this->concatenate(other.c);
+}
+
+StringClass& StringClass::operator+=(const char* str) {
+    this->concatenate(str);
+    return *this;
+}
+
+StringClass& StringClass::operator+=(const StringClass& other) {
+    this->concatenate(other);
+    return *this;
+}
+
+StringClass StringClass::operator+(const char* str) const {
+    StringClass result(*this);
+    result.concatenate(str);
+    return result;
+}
+
+StringClass StringClass::operator+(const StringClass& other) const {
+    StringClass result(*this);
+    result.concatenate(other);
+    return result;
+}
+
+StringClass::operator const char*() const {
+    return this->c;
+}

@@ -24,6 +24,21 @@ public:
     //Move & Move Assignment Constructor
     StringClass(StringClass&& other);
     StringClass& operator=(StringClass&& other);
+
+    // 1. concatenate
+    void concatenate(const char* str);
+    void concatenate(const StringClass& other);
+
+    // 2. operator+=
+    StringClass& operator+=(const char* str);
+    StringClass& operator+=(const StringClass& other);
+
+    // 3. operator+
+    StringClass operator+(const char* str) const;
+    StringClass operator+(const StringClass& other) const;
+
+    // 4. Conversion function
+    operator const char*() const;
 private:
     size_t length;
     char* c;
