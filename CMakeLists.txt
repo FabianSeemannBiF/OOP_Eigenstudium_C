@@ -7,4 +7,5 @@ include_directories(src)
 
 add_executable(OOP_Eigenstudium_C
         src/StringClass.cpp
-        src/StringClass.h)
+        src/StringClass.h
+        main.cpp)
